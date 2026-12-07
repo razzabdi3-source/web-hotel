@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Nusantara Jaya – Pemesanan Hotel Online</title>
+<meta name="description" content="Pesan kamar Hotel Nusantara Jaya dengan mudah. Kenyamanan, keramahan, dan kemewahan khas Nusantara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a43; --navy2:#173a5c; --gold:#c9a24b; --gold2:#e6c673;
+  --cream:#faf6ee; --ink:#1d2733; --muted:#6b7785; --white:#fff;
+  --radius:18px; --shadow:0 18px 50px rgba(15,42,67,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:90px 0}
+.tag{display:inline-block;color:var(--gold);letter-spacing:3px;font-size:.78rem;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+.title{font-size:clamp(1.8rem,4vw,2.7rem);color:var(--navy);margin-bottom:14px}
+.sub{color:var(--muted);max-width:620px}
+.center{text-align:center}.center .sub{margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:50px;border:none;cursor:pointer;font:600 .92rem 'Poppins',sans-serif;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);box-shadow:0 8px 22px rgba(201,162,75,.4)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(201,162,75,.55)}
+.btn-line{border:2px solid rgba(255,255,255,.7);color:#fff;background:transparent}
+.btn-line:hover{background:#fff;color:var(--navy)}
+
+/* NAV */
+header{position:fixed;top:0;left:0;width:100%;z-index:50;transition:.35s;padding:18px 0}
+header.scrolled{background:rgba(15,42,67,.96);backdrop-filter:blur(8px);padding:10px 0;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;color:var(--navy);font-size:1.2rem}
+.logo small{display:block;font:300 .62rem 'Poppins';letter-spacing:3px;color:var(--gold2);margin-top:-4px}
+nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+nav a{color:#fff;font-size:.9rem;font-weight:500;position:relative}
+nav ul a:not(.btn)::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--gold);transition:.3s}
+nav ul a:not(.btn):hover::after{width:100%}
+.burger{display:none;background:none;border:none;color:#fff;font-size:1.7rem;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;color:#fff;padding:140px 0 160px;
+  background:linear-gradient(160deg,#0f2a43,#1c4a73 60%,#2c6a8f)}
+.hero::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,42,67,.55),rgba(15,42,67,.85)),
+  url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=70') center/cover}
+.hero .container{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);max-width:780px;margin-bottom:18px}
+.hero h1 span{color:var(--gold2);font-style:italic}
+.hero p{max-width:560px;font-weight:300;font-size:1.08rem;margin-bottom:32px;opacity:.92}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:44px;margin-top:50px;flex-wrap:wrap}
+.stats div b{display:block;font:700 2rem 'Playfair Display';color:var(--gold2)}
+.stats div span{font-size:.82rem;opacity:.85}
+
+/* SEARCH */
+.search-wrap{position:relative;z-index:5;margin-top:-90px}
+.search{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:16px;align-items:end}
+.field label{display:block;font-size:.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid #e3e7ec;border-radius:12px;font:400 .93rem 'Poppins',sans-serif;color:var(--ink);background:#fbfcfd;transition:.25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.15)}
+
+/* ABOUT / FEATURES */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;background:linear-gradient(135deg,var(--navy2),var(--gold))}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;bottom:22px;left:22px;background:#fff;border-radius:14px;padding:14px 20px;box-shadow:var(--shadow)}
+.badge b{font:700 1.6rem 'Playfair Display';color:var(--navy);display:block}
+.badge span{font-size:.78rem;color:var(--muted)}
+.points{list-style:none;margin:24px 0 30px}
+.points li{padding:8px 0 8px 34px;position:relative}
+.points li::before{content:'✓';position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+
+/* ROOMS */
+.rooms-bg{background:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:30px 0 44px}
+.chip{padding:9px 22px;border-radius:50px;border:1.5px solid #dfe4ea;background:#fff;font:500 .85rem 'Poppins';cursor:pointer;transition:.25s;color:var(--ink)}
+.chip.active,.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px}
+.room{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 30px rgba(15,42,67,.09);transition:.35s;display:flex;flex-direction:column}
+.room:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.room-img{height:220px;position:relative;overflow:hidden}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.room:hover .room-img img{transform:scale(1.08)}
+.room-tag{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--navy);padding:4px 14px;border-radius:50px;font-size:.72rem;font-weight:600}
+.room-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.room-body h3{font-size:1.35rem;color:var(--navy);margin-bottom:6px}
+.room-body p{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+.amen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.amen span{font-size:.74rem;background:#f1f4f8;padding:4px 11px;border-radius:50px;color:var(--navy2)}
+.room-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #e0e5ea;padding-top:16px}
+.price b{font:700 1.3rem 'Playfair Display';color:var(--navy)}
+.price small{display:block;font-size:.72rem;color:var(--muted)}
+.room .btn{padding:10px 22px;font-size:.84rem}
+
+/* FACILITIES */
+.fac-bg{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+.fac-bg .title{color:#fff}.fac-bg .sub{color:#c3d0de}
+.fac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-top:50px}
+.fac{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:30px 22px;text-align:center;transition:.3s}
+.fac:hover{background:rgba(255,255,255,.12);transform:translateY(-6px)}
+.fac i{font-style:normal;font-size:2.3rem;display:block;margin-bottom:12px}
+.fac h3{font:600 1.05rem 'Poppins';margin-bottom:6px;color:var(--gold2)}
+.fac p{font-size:.84rem;color:#c3d0de}
+
+/* TESTI */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:46px}
+.testi{background:#fff;padding:30px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(15,42,67,.08);position:relative}
+.testi::before{content:'“';position:absolute;top:6px;right:22px;font:700 5rem 'Playfair Display';color:var(--gold);opacity:.3;line-height:1}
+.stars{color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+.testi p{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--gold));color:#fff;display:grid;place-items:center;font-weight:600}
+.who b{display:block;font-size:.9rem;color:var(--navy)}.who span{font-size:.76rem;color:var(--muted)}
+
+/* CTA + FOOTER */
+.cta{background:linear-gradient(135deg,var(--gold),var(--gold2));text-align:center;padding:70px 0}
+.cta h2{color:var(--navy);font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:12px}
+.cta p{color:var(--navy);margin-bottom:26px}
+.cta .btn{background:var(--navy);color:#fff}
+footer{background:#0a1d2f;color:#aebccb;padding:70px 0 26px}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px}
+footer h4{color:#fff;font:600 1rem 'Poppins';margin-bottom:16px}
+footer ul{list-style:none}footer li{margin-bottom:9px;font-size:.88rem}
+footer li a:hover{color:var(--gold2)}
+footer p{font-size:.88rem}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:22px;text-align:center;font-size:.82rem}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(8,20,33,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:22px;width:min(900px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.m-side{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:34px;border-radius:22px 0 0 22px}
+.m-side img{border-radius:14px;height:150px;width:100%;object-fit:cover;margin-bottom:18px}
+.m-side h3{color:var(--gold2);font-size:1.4rem;margin-bottom:4px}
+.m-side .sm{font-size:.82rem;color:#c3d0de;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;font-size:.86rem;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.row.total{border:none;font-size:1.1rem;font-weight:600;color:var(--gold2);padding-top:14px}
+.m-form{padding:34px;position:relative}
+.m-form h3{color:var(--navy);margin-bottom:18px;font-size:1.5rem}
+.close{position:absolute;top:14px;right:18px;background:#f1f4f8;border:none;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.close:hover{background:var(--gold)}
+.m-form .field{margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m-form .btn{width:100%;margin-top:6px}
+.success{text-align:center;padding:30px 10px}
+.success .ok{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;font-size:2.2rem;margin:0 auto 16px;color:var(--navy)}
+.code{display:inline-block;background:#f6f1e4;border:2px dashed var(--gold);padding:10px 26px;border-radius:12px;font:700 1.4rem 'Poppins';letter-spacing:3px;color:var(--navy);margin:14px 0}
+.success p{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.error{color:#c0392b;font-size:.8rem;margin-top:4px;display:none}
+
+.reveal{opacity:0;transform:translateY(34px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .search{grid-template-columns:1fr 1fr}
+  .search .btn{grid-column:1/-1}
+  .about-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .modal{grid-template-columns:1fr}
+  .m-side{border-radius:22px 22px 0 0}
+}
+@media(max-width:760px){
+  .burger{display:block}
+  nav ul{position:fixed;top:0;right:-100%;height:100vh;width:260px;background:var(--navy);flex-direction:column;justify-content:center;transition:.4s;gap:26px}
+  nav ul.open{right:0}
+  section{padding:64px 0}
+  .search{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#beranda" class="logo"><span class="mark">✦</span><div>Nusantara Jaya<small>HOTEL &amp; RESORT</small></div></a>
+    <nav>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <ul id="menu">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#kamar">Kamar</a></li>
+        <li><a href="#fasilitas">Fasilitas</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#kamar" class="btn btn-gold" style="padding:10px 22px">Pesan Sekarang</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="container">
+    <span class="tag" style="color:var(--gold2)">Selamat Datang di Hotel Nusantara Jaya</span>
+    <h1>Menginap Nyaman dengan <span>Keramahan Nusantara</span></h1>
+    <p>Rasakan kemewahan modern berpadu budaya Indonesia. Pesan kamar impian Anda dalam hitungan menit, dengan harga terbaik dan layanan sepenuh hati.</p>
+    <div class="hero-btns">
+      <a href="#kamar" class="btn btn-gold">Lihat Kamar</a>
+      <a href="#tentang" class="btn btn-line">Tentang Kami</a>
+    </div>
+    <div class="stats">
+      <div><b>25+</b><span>Tahun Pengalaman</span></div>
+      <div><b>320</b><span>Kamar &amp; Suite</span></div>
+      <div><b>4.9★</b><span>Rating Tamu</span></div>
+      <div><b>5</b><span>Kota Destinasi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="container">
+    <form class="search" id="searchForm">
+      <div class="field"><label>Lokasi</label>
+        <select id="sLokasi">
+          <option>Jakarta</option><option>Bali</option><option>Yogyakarta</option><option>Bandung</option><option>Surabaya</option>
+        </select></div>
+      <div class="field"><label>Check-in</label><input type="date" id="sIn" required></div>
+      <div class="field"><label>Check-out</label><input type="date" id="sOut" required></div>
+      <div class="field"><label>Tamu</label>
+        <select id="sTamu"><option value="1">1 Tamu</option><option value="2" selected>2 Tamu</option><option value="3">3 Tamu</option><option value="4">4 Tamu</option><option value="5">5+ Tamu</option></select></div>
+      <button class="btn btn-gold" type="submit">Cari Kamar</button>
+    </form>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="tentang">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=70" alt="Hotel Nusantara Jaya" onerror="this.style.display='none'">
+      <div class="badge"><b>Since 2001</b><span>Melayani dengan hati</span></div>
+    </div>
+    <div class="reveal">
+      <span class="tag">Tentang Kami</span>
+      <h2 class="title">Rumah Kedua Anda di Setiap Perjalanan</h2>
+      <p class="sub">Hotel Nusantara Jaya menghadirkan pengalaman menginap yang hangat dan berkelas. Setiap sudut dirancang dengan sentuhan budaya Indonesia, dilengkapi fasilitas modern untuk liburan maupun perjalanan bisnis.</p>
+      <ul class="points">
+        <li>Lokasi strategis di pusat kota dan destinasi wisata</li>
+        <li>Pembatalan gratis hingga 48 jam sebelum check-in</li>
+        <li>Sarapan khas Nusantara untuk semua tamu</li>
+        <li>Layanan resepsionis 24 jam &amp; antar-jemput bandara</li>
+      </ul>
+      <a href="#kamar" class="btn btn-gold">Jelajahi Kamar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="kamar" class="rooms-bg">
+  <div class="container">
+    <div class="center reveal">
+      <span class="tag">Akomodasi</span>
+      <h2 class="title">Pilihan Kamar Terbaik Kami</h2>
+      <p class="sub">Dari kamar elegan hingga villa privat, temukan tipe yang paling sesuai dengan kebutuhan Anda.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-f="semua">Semua</button>
+      <button class="chip" data-f="standar">Standar</button>
+      <button class="chip" data-f="keluarga">Keluarga</button>
+      <button class="chip" data-f="premium">Premium</button>
+    </div>
+    <div class="room-grid" id="roomGrid"></div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="fasilitas" class="fac-bg">
+  <div class="container center">
+    <span class="tag" style="color:var(--gold2)">Fasilitas</span>
+    <h2 class="title">Semua yang Anda Butuhkan</h2>
+    <p class="sub">Fasilitas lengkap untuk membuat setiap momen menginap menjadi istimewa.</p>
+    <div class="fac-grid">
+      <div class="fac reveal"><i>🏊</i><h3>Kolam Renang</h3><p>Infinity pool dengan pemandangan indah, buka setiap hari.</p></div>
+      <div class="fac reveal"><i>🍽️</i><h3>Restoran</h3><p>Menu kuliner Nusantara &amp; internasional oleh chef berpengalaman.</p></div>
+      <div class="fac reveal"><i>💆</i><h3>Spa &amp; Wellness</h3><p>Pijat tradisional dan perawatan relaksasi untuk melepas lelah.</p></div>
+      <div class="fac reveal"><i>📶</i><h3>Wi-Fi Cepat</h3><p>Internet gratis berkecepatan tinggi di seluruh area hotel.</p></div>
+      <div class="fac reveal"><i>🏋️</i><h3>Gym</h3><p>Peralatan modern, tersedia 24 jam untuk tamu menginap.</p></div>
+      <div class="fac reveal"><i>🚐</i><h3>Antar-Jemput</h3><p>Layanan transfer bandara dan stasiun yang nyaman.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni">
+  <div class="container">
+    <div class="center reveal">
+      <span class="tag">Testimoni</span>
+      <h2 class="title">Kata Mereka Tentang Kami</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>Kamarnya bersih, luas, dan stafnya sangat ramah. Proses pemesanan online juga mudah sekali. Pasti menginap lagi!</p><div class="who"><div class="av">AR</div><div><b>Andi Rahman</b><span>Jakarta</span></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>Liburan keluarga jadi menyenangkan. Anak-anak betah di kolam renang dan sarapannya enak banget.</p><div class="who"><div class="av">SD</div><div><b>Sari Dewi</b><span>Bandung</span></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>Lokasi strategis, pelayanan profesional. Cocok untuk perjalanan dinas maupun bersantai bersama pasangan.</p><div class="who"><div class="av">BP</div><div><b>Budi Prasetyo</b><span>Surabaya</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Siap Menginap di Nusantara Jaya?</h2>
+    <p>Pesan sekarang dan nikmati harga terbaik langsung dari website resmi kami.</p>
+    <a href="#kamar" class="btn">Pesan Kamar Sekarang</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px"><span class="mark">✦</span><div>Nusantara Jaya<small>HOTEL &amp; RESORT</small></div></div>
+        <p>Pengalaman menginap berkelas dengan keramahan khas Indonesia. Kami siap menyambut Anda setiap saat.</p>
+      </div>
+      <div><h4>Menu</h4><ul><li><a href="#beranda">Beranda</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#kamar">Kamar</a></li><li><a href="#fasilitas">Fasilitas</a></li></ul></div>
+      <div><h4>Lokasi</h4><ul><li>Jakarta</li><li>Bali</li><li>Yogyakarta</li><li>Bandung</li><li>Surabaya</li></ul></div>
+      <div><h4>Kontak</h4><ul><li>📍 Jl. Jenderal Sudirman No. 88, Jakarta</li><li>📞 +62 812-3456-7890</li><li>✉️ reservasi@nusantarajaya.com</li></ul></div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Hotel Nusantara Jaya. Seluruh hak cipta dilindungi.</div>
+  </div>
+</footer>
+
+<!-- MODAL PEMESANAN -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="m-side">
+      <img id="mImg" src="" alt="" onerror="this.style.display='none'">
+      <h3 id="mName"></h3>
+      <div class="sm" id="mLok"></div>
+      <div class="row"><span>Check-in</span><span id="mIn"></span></div>
+      <div class="row"><span>Check-out</span><span id="mOut"></span></div>
+      <div class="row"><span>Lama menginap</span><span id="mNight"></span></div>
+      <div class="row"><span>Harga / malam</span><span id="mPrice"></span></div>
+      <div class="row"><span>Pajak &amp; layanan (21%)</span><span id="mTax"></span></div>
+      <div class="row total"><span>Total</span><span id="mTotal"></span></div>
+    </div>
+    <div class="m-form">
+      <button class="close" id="closeM" aria-label="Tutup">✕</button>
+      <div id="formView">
+        <h3>Data Pemesan</h3>
+        <form id="bookForm" novalidate>
+          <div class="two">
+            <div class="field"><label>Check-in</label><input type="date" id="bIn" required></div>
+            <div class="field"><label>Check-out</label><input type="date" id="bOut" required></div>
+          </div>
+          <div class="error" id="dateErr">Tanggal check-out harus setelah check-in.</div>
+          <div class="field"><label>Nama Lengkap</label><input type="text" id="bNama" placeholder="Sesuai KTP" required></div>
+          <div class="two">
+            <div class="field"><label>Email</label><input type="email" id="bEmail" placeholder="nama@email.com" required></div>
+            <div class="field"><label>No. WhatsApp</label><input type="tel" id="bHp" placeholder="08xxxxxxxxxx" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label>Jumlah Tamu</label><select id="bTamu"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+            <div class="field"><label>Pembayaran</label><select id="bBayar"><option>Transfer Bank</option><option>Kartu Kredit</option><option>E-Wallet</option><option>Bayar di Hotel</option></select></div>
+          </div>
+          <div class="field"><label>Permintaan Khusus (opsional)</label><textarea id="bNote" rows="2" placeholder="Contoh: lantai atas, extra bed..."></textarea></div>
+          <div class="error" id="formErr">Mohon lengkapi semua data dengan benar.</div>
+          <button class="btn btn-gold" type="submit">Konfirmasi Pemesanan</button>
+        </form>
+      </div>
+      <div class="success" id="successView" style="display:none">
+        <div class="ok">✓</div>
+        <h3 style="color:var(--navy)">Pemesanan Berhasil!</h3>
+        <p>Terima kasih, <b id="sNama"></b>. Simpan kode booking Anda:</p>
+        <div class="code" id="sCode"></div>
+        <p>Detail pemesanan dapat dikirim ke WhatsApp resepsionis kami untuk konfirmasi cepat.</p>
+        <a class="btn btn-gold" id="waBtn" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== PENGATURAN ====== */
+const WA_NUMBER = '6281234567890'; // ganti dengan nomor WhatsApp hotel (format 62...)
+const TAX = 0.21;
+
+const ROOMS = [
+  {id:1,name:'Deluxe Room',cat:'standar',tag:'Populer',price:850000,desc:'Kamar nyaman 28 m² dengan tempat tidur queen dan pemandangan kota.',am:['Wi-Fi','AC','TV 43"','Sarapan'],img:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=70'},
+  {id:2,name:'Superior Twin',cat:'standar',tag:'Hemat',price:690000,desc:'Dua tempat tidur single, ideal untuk teman atau rekan kerja.',am:['Wi-Fi','AC','Meja Kerja','Sarapan'],img:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=70'},
+  {id:3,name:'Family Suite',cat:'keluarga',tag:'Keluarga',price:1450000,desc:'Suite luas 52 m² dengan dua kamar tidur dan ruang keluarga.',am:['Wi-Fi','2 Kamar','Bathtub','Sarapan'],img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=70'},
+  {id:4,name:'Executive Suite',cat:'premium',tag:'Premium',price:1950000,desc:'Ruang tamu terpisah, akses executive lounge dan pemandangan panorama.',am:['Wi-Fi','Lounge','Minibar','Spa Diskon'],img:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=70'},
+  {id:5,name:'Villa Kolam Pribadi',cat:'premium',tag:'Eksklusif',price:3200000,desc:'Villa privat dengan kolam renang pribadi dan layanan butler.',am:['Kolam Pribadi','Butler','Dapur','Sarapan'],img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=70'},
+  {id:6,name:'Presidential Suite',cat:'premium',tag:'Terbaik',price:5500000,desc:'Kemewahan tertinggi 120 m² dengan jacuzzi, ruang makan, dan teras luas.',am:['Jacuzzi','Ruang Makan','Butler','Antar-Jemput'],img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=70'}
+];
+
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const $ = id => document.getElementById(id);
+const fmtDate = s => s ? new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '-';
+const iso = d => d.toISOString().slice(0,10);
+
+/* ====== TANGGAL DEFAULT ====== */
+const today = new Date(), tmr = new Date(Date.now()+864e5), in2 = new Date(Date.now()+2*864e5);
+$('sIn').min = $('bIn').min = iso(today);
+$('sOut').min = $('bOut').min = iso(tmr);
+$('sIn').value = iso(tmr); $('sOut').value = iso(in2);
+$('sIn').addEventListener('change',()=>{
+  const d = new Date($('sIn').value); d.setDate(d.getDate()+1);
+  $('sOut').min = iso(d);
+  if($('sOut').value <= $('sIn').value) $('sOut').value = iso(d);
+});
+$('yr').textContent = new Date().getFullYear();
+
+/* ====== RENDER KAMAR ====== */
+function renderRooms(f='semua'){
+  const list = ROOMS.filter(r => f==='semua' || r.cat===f);
+  $('roomGrid').innerHTML = list.map(r => `
+    <article class="room">
+      <div class="room-img" style="background:linear-gradient(135deg,#173a5c,#c9a24b)">
+        <img src="${r.img}" alt="${r.name}" loading="lazy" onerror="this.style.display='none'">
+        <span class="room-tag">${r.tag}</span>
+      </div>
+      <div class="room-body">
+        <h3>${r.name}</h3>
+        <p>${r.desc}</p>
+        <div class="amen">${r.am.map(a=>`<span>${a}</span>`).join('')}</div>
+        <div class="room-foot">
+          <div class="price"><b>${rp(r.price)}</b><small>per malam</small></div>
+          <button class="btn btn-gold" onclick="openBooking(${r.id})">Pesan</button>
+        </div>
+      </div>
+    </article>`).join('');
+}
+renderRooms();
+$('filters').addEventListener('click',e=>{
+  const c = e.target.closest('.chip'); if(!c) return;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  c.classList.add('active'); renderRooms(c.dataset.f);
+});
+
+/* ====== PENCARIAN ====== */
+$('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('sOut').value <= $('sIn').value){ alert('Tanggal check-out harus setelah check-in.'); return; }
+  $('kamar').scrollIntoView({behavior:'smooth'});
+});
+
+/* ====== MODAL PEMESANAN ====== */
+let current = null;
+function nights(){
+  const a = new Date($('bIn').value), b = new Date($('bOut').value);
+  const n = Math.round((b-a)/864e5);
+  return isNaN(n) ? 0 : n;
+}
+function updateSummary(){
+  const n = nights();
+  const ok = n > 0;
+  $('dateErr').style.display = ok ? 'none' : 'block';
+  const sub = ok ? current.price*n : 0, tax = sub*TAX;
+  $('mIn').textContent = fmtDate($('bIn').value);
+  $('mOut').textContent = fmtDate($('bOut').value);
+  $('mNight').textContent = ok ? n+' malam' : '-';
+  $('mPrice').textContent = rp(current.price);
+  $('mTax').textContent = rp(tax);
+  $('mTotal').textContent = rp(sub+tax);
+  return {n,sub,tax,total:sub+tax};
+}
+function openBooking(id){
+  current = ROOMS.find(r=>r.id===id);
+  $('mName').textContent = current.name;
+  $('mLok').textContent = '📍 ' + $('sLokasi').value;
+  $('mImg').src = current.img; $('mImg').style.display='block';
+  $('bIn').value = $('sIn').value; $('bOut').value = $('sOut').value;
+  $('bTamu').value = $('sTamu').value > 5 ? 5 : $('sTamu').value;
+  $('formView').style.display='block'; $('successView').style.display='none';
+  $('formErr').style.display='none';
+  updateSummary();
+  $('overlay').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeBooking(){ $('overlay').classList.remove('open'); document.body.style.overflow=''; }
+$('closeM').onclick = closeBooking;
+$('overlay').addEventListener('click',e=>{ if(e.target===$('overlay')) closeBooking(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeBooking(); });
+$('bIn').addEventListener('change',()=>{
+  const d = new Date($('bIn').value); d.setDate(d.getDate()+1);
+  $('bOut').min = iso(d);
+  if($('bOut').value <= $('bIn').value) $('bOut').value = iso(d);
+  updateSummary();
+});
+$('bOut').addEventListener('change',updateSummary);
+
+$('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const s = updateSummary();
+  const nama = $('bNama').value.trim(), email = $('bEmail').value.trim(), hp = $('bHp').value.trim();
+  const valid = s.n>0 && nama.length>=3 && /^\S+@\S+\.\S+$/.test(email) && /^[0-9+\-\s]{9,15}$/.test(hp);
+  if(!valid){ $('formErr').style.display='block'; return; }
+  $('formErr').style.display='none';
+
+  const code = 'NJ-' + Math.random().toString(36).slice(2,8).toUpperCase();
+  const booking = {code,room:current.name,lokasi:$('sLokasi').value,in:$('bIn').value,out:$('bOut').value,
+    malam:s.n,tamu:$('bTamu').value,nama,email,hp,bayar:$('bBayar').value,note:$('bNote').value,total:s.total,waktu:new Date().toISOString()};
+  try{
+    const all = JSON.parse(localStorage.getItem('nj_bookings')||'[]'); all.push(booking);
+    localStorage.setItem('nj_bookings',JSON.stringify(all));
+  }catch(_){}
+
+  $('sNama').textContent = nama; $('sCode').textContent = code;
+  const msg = `Halo Hotel Nusantara Jaya, saya ingin konfirmasi pemesanan:%0A`+
+    `Kode: ${code}%0ANama: ${nama}%0AKamar: ${booking.room} (${booking.lokasi})%0A`+
+    `Check-in: ${fmtDate(booking.in)}%0ACheck-out: ${fmtDate(booking.out)} (${s.n} malam)%0A`+
+    `Tamu: ${booking.tamu}%0APembayaran: ${booking.bayar}%0ATotal: ${rp(s.total)}`;
+  $('waBtn').href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  $('formView').style.display='none'; $('successView').style.display='block';
+  $('bookForm').reset();
+});
+
+/* ====== NAVBAR & ANIMASI ====== */
+window.addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>60));
+$('burger').onclick = ()=>$('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>$('menu').classList.remove('open')));
+const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target);} }),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
